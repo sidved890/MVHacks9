@@ -844,6 +844,109 @@ button {
   padding: 20px;
 }
 
+.map-app-section {
+  margin-top: 20px;
+  padding: 28px;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.map-app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.map-app-header h2 {
+  margin: 12px 0 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.map-source-label,
+.map-sidebar-copy,
+.map-impact-results p,
+.map-selected-incident span {
+  color: var(--muted);
+}
+
+.map-app-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 18px;
+}
+
+.map-canvas-card,
+.map-sidebar-card {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--panel-soft);
+}
+
+.map-canvas-card {
+  overflow: hidden;
+  min-height: 560px;
+}
+
+.react-map-canvas {
+  width: 100%;
+  min-height: 560px;
+}
+
+.map-sidebar-card {
+  padding: 20px;
+}
+
+.map-sidebar-card h3,
+.map-impact-results h4 {
+  margin: 0;
+}
+
+.map-selected-incident {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.map-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.map-control select {
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.map-impact-results {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.map-impact-results p {
+  margin-bottom: 8px;
+}
+
 /* Homepage Specific */
 .harms-grid {
   display: grid;
@@ -1082,6 +1185,61 @@ button {
   font-size: 0.85rem;
 }
 
+.navigator-brief {
+  padding: 18px;
+}
+
+.navigator-waypoints {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.navigator-waypoint-card,
+.navigator-pilot-note,
+.navigator-contact-card,
+.navigator-contact-grid {
+  border-radius: 18px;
+}
+
+.navigator-waypoint-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.navigator-waypoint-card p,
+.navigator-contact-meta,
+.navigator-pilot-note p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.navigator-pilot-note {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.navigator-pilot-note h4 {
+  margin: 0 0 10px;
+}
+
+.navigator-contact-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.navigator-contact-card {
+  padding: 18px;
+}
+
+.navigator-contact-meta {
+  margin: 12px 0;
+}
+
 /* Footer */
 .site-footer {
   position: relative;
@@ -1158,7 +1316,8 @@ button {
   .insight-band,
   .workspace-grid,
   .region-list,
-  .map-layout {
+  .map-layout,
+  .map-app-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1172,7 +1331,8 @@ button {
 
   .workspace-topbar,
   .gallery-meta,
-  .region-row {
+  .region-row,
+  .map-app-header {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -1202,7 +1362,8 @@ button {
   .workspace,
   .region-panel,
   .insight-band,
-  .strategy-panel {
+  .strategy-panel,
+  .map-app-section {
     padding: 20px;
     border-radius: 24px;
   }
@@ -1236,6 +1397,11 @@ button {
 
   .map-legend {
     flex-direction: column;
+  }
+
+  .map-canvas-card,
+  .react-map-canvas {
+    min-height: 420px;
   }
 
   .nav-links {

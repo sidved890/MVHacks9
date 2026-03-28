@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MapView from "../components/MapView";
 import { datasetSummary, heroMosaic } from "../dataCatalog";
 
 const impactStats = [
@@ -99,6 +100,9 @@ export default function HomePage() {
           </p>
 
           <div className="hero-actions">
+            <Link to="/navigator" className="action-primary">
+              Launch Navigator
+            </Link>
             <Link to="/sar-data" className="action-primary">
               Explore SAR Data
             </Link>
@@ -222,6 +226,9 @@ export default function HomePage() {
               <Link to="/sar-data" className="action-primary" style={{ display: "block", textAlign: "center" }}>
                 SAR Satellite Imagery
               </Link>
+              <Link to="/navigator" className="action-secondary" style={{ display: "block", textAlign: "center", marginTop: "12px" }}>
+                Cerulean Navigator
+              </Link>
               <Link to="/csv-data" className="action-secondary" style={{ display: "block", textAlign: "center", marginTop: "12px" }}>
                 Signal Analytics
               </Link>
@@ -232,6 +239,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <MapView />
 
       {/* Call to Action */}
       <section className="strategy-panel">

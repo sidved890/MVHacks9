@@ -2,6 +2,7 @@ import { Outlet, Link, useLocation } from "react-router-dom";
 
 const navLinks = [
   { path: "/", label: "Home" },
+  { path: "/navigator", label: "Cerulean Navigator" },
   { path: "/sar-data", label: "SAR Satellite Data" },
   { path: "/csv-data", label: "Spill Analytics" },
   { path: "/bibliography", label: "Bibliography" },
