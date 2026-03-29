@@ -49,6 +49,14 @@ input {
   font: inherit;
 }
 
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(125, 211, 252, 0.9);
+  outline-offset: 2px;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -135,6 +143,10 @@ button {
   gap: 32px;
 }
 
+.mobile-nav-links {
+  display: none;
+}
+
 .nav-link {
   color: var(--muted);
   font-size: 0.95rem;
@@ -157,6 +169,38 @@ button {
   width: min(1240px, calc(100% - 32px));
   margin: 0 auto;
   padding: 24px 0 72px;
+}
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.page-intro-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: baseline;
+}
+
+.page-intro h1,
+.page-intro p {
+  margin: 0;
+}
+
+.page-intro h1 {
+  font-size: 1.1rem;
+}
+
+.page-intro p {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 /* Panels */
@@ -988,6 +1032,48 @@ button {
   line-height: 1.5;
 }
 
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.quick-actions-grid--four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.quick-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quick-action-link {
+  display: inline-flex;
+  width: fit-content;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.about-card {
+  padding: 20px;
+}
+
+.about-card h3 {
+  margin: 0 0 12px;
+}
+
+.about-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 .spills-timeline {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1325,7 +1411,10 @@ button {
   .story-list,
   .strategy-grid,
   .harms-grid,
-  .spills-timeline {
+  .spills-timeline,
+  .quick-actions-grid,
+  .quick-actions-grid--four,
+  .about-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1391,7 +1480,10 @@ button {
   .harms-grid,
   .spills-timeline,
   .dataset-preview,
-  .comparison-grid {
+  .comparison-grid,
+  .quick-actions-grid,
+  .quick-actions-grid--four,
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1406,6 +1498,39 @@ button {
 
   .nav-links {
     display: none;
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 16px 14px;
+    scrollbar-width: none;
+  }
+
+  .mobile-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav-link {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .mobile-nav-link.is-active {
+    color: var(--text);
+    border-color: rgba(125, 211, 252, 0.35);
+    background: rgba(125, 211, 252, 0.1);
+  }
+
+  .page-intro-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .footer-links {

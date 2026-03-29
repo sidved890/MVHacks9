@@ -1,15 +1,18 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { path: "/", label: "Home" },
-  { path: "/navigator", label: "Cerulean Navigator" },
-  { path: "/sar-data", label: "SAR Satellite Data" },
-  { path: "/csv-data", label: "Spill Analytics" },
-  { path: "/bibliography", label: "Bibliography" },
+  { path: "/", label: "Home", description: "Overview and key tools" },
+  { path: "/about", label: "About", description: "Team, story, and project context" },
+  { path: "/navigator", label: "Navigator", description: "Route planning around spills" },
+  { path: "/sar-data", label: "SAR Data", description: "Satellite image explorer" },
+  { path: "/csv-data", label: "Analytics", description: "Signal-based spill records" },
+  { path: "/bibliography", label: "Sources", description: "Research and references" },
 ];
 
 export default function Layout() {
   const location = useLocation();
+  const currentPage =
+    navLinks.find((link) => link.path === location.pathname) ?? navLinks[0];
 
   return (
     <div className="app-shell">
@@ -49,9 +52,29 @@ export default function Layout() {
             ))}
           </div>
         </nav>
+
+        <div className="mobile-nav-links">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={`mobile-nav-link ${location.pathname === link.path ? "is-active" : ""}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
       </header>
 
       <main className="page">
+        <section className="page-intro">
+          <p className="section-kicker">Current page</p>
+          <div className="page-intro-row">
+            <h1>{currentPage.label}</h1>
+            <p>{currentPage.description}</p>
+          </div>
+        </section>
+
         <Outlet />
       </main>
 

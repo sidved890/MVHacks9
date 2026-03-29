@@ -8,6 +8,33 @@ const impactStats = [
   { value: "100K+", label: "Wildlife deaths", detail: "Per major spill incident" },
 ];
 
+const quickActions = [
+  {
+    title: "Meet the team",
+    description: "Read the project story, motivation, and what comes next.",
+    to: "/about",
+    action: "Open About",
+  },
+  {
+    title: "Plan a route",
+    description: "Check a vessel leg against current spill incidents.",
+    to: "/navigator",
+    action: "Open Navigator",
+  },
+  {
+    title: "Browse SAR data",
+    description: "Inspect labeled satellite tiles and compare samples.",
+    to: "/sar-data",
+    action: "Open SAR Data",
+  },
+  {
+    title: "Review analytics",
+    description: "Look through feature-based spill records.",
+    to: "/csv-data",
+    action: "Open Analytics",
+  },
+];
+
 const environmentalHarms = [
   {
     title: "Marine Ecosystem Destruction",
@@ -147,6 +174,25 @@ export default function HomePage() {
       </section>
 
       {/* Environmental Harms Section */}
+      <section className="insight-band" style={{ display: "block" }}>
+        <div className="insight-copy" style={{ maxWidth: "none", marginBottom: "24px" }}>
+          <p className="section-kicker">Quick Start</p>
+          <h2>Pick where you want to begin.</h2>
+        </div>
+
+        <div className="quick-actions-grid quick-actions-grid--four">
+          {quickActions.map((action) => (
+            <article className="harm-card quick-action-card" key={action.title}>
+              <h3>{action.title}</h3>
+              <p>{action.description}</p>
+              <Link to={action.to} className="action-secondary quick-action-link">
+                {action.action}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="insight-band" style={{ display: "block" }}>
         <div className="insight-copy" style={{ maxWidth: "none", marginBottom: "24px" }}>
           <p className="section-kicker">Environmental Impact</p>
